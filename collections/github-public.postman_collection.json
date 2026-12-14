@@ -1,0 +1,114 @@
+{
+  "info": {
+    "name": "GitHub public API",
+    "description": "Unauthenticated GitHub REST calls (60 requests per hour per IP limit).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Zen",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"body is text\", function () { pm.expect(pm.response.text().length).to.be.above(0); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "User-Agent",
+            "value": "fathompulse-examples"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/zen",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "zen"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "Org: steadyline-labs",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"login matches\", function () { pm.expect(data.login).to.equal(\"steadyline-labs\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "User-Agent",
+            "value": "fathompulse-examples"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/orgs/steadyline-labs",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "orgs",
+            "steadyline-labs"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "Rate limit",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"has resources\", function () { pm.expect(data).to.have.property(\"resources\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "User-Agent",
+            "value": "fathompulse-examples"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/rate_limit",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "rate_limit"
+          ],
+          "query": []
+        }
+      }
+    }
+  ]
+}

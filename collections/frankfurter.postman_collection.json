@@ -1,0 +1,155 @@
+{
+  "info": {
+    "name": "Frankfurter exchange rates",
+    "description": "Free currency rates from the European Central Bank. Reads the latest rates, a historical date and the currency list.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Latest EUR rates",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"has USD rate\", function () { pm.expect(data.rates).to.have.property(\"USD\"); });",
+              "pm.test(\"base is EUR\", function () { pm.expect(data.base).to.equal(\"EUR\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/v1/latest?base=EUR&symbols=USD,TRY",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "latest"
+          ],
+          "query": [
+            {
+              "key": "base",
+              "value": "EUR"
+            },
+            {
+              "key": "symbols",
+              "value": "USD,TRY"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Historical rate",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"date matches\", function () { pm.expect(data.date).to.equal(\"2020-01-06\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/v1/2020-01-06?base=EUR&symbols=USD",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "2020-01-06"
+          ],
+          "query": [
+            {
+              "key": "base",
+              "value": "EUR"
+            },
+            {
+              "key": "symbols",
+              "value": "USD"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Currency list",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"has Turkish Lira\", function () { pm.expect(data).to.have.property(\"TRY\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/v1/currencies",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "currencies"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "Unknown base is 404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 404\", function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/v1/latest?base=XXX",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "latest"
+          ],
+          "query": [
+            {
+              "key": "base",
+              "value": "XXX"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "Cat Facts",
+    "description": "Small and fast. Good first import to check your setup.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Random fact",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"has fact text\", function () { pm.expect(data.fact).to.be.a(\"string\"); pm.expect(data.fact.length).to.be.above(0); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/fact",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "fact"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "Breeds",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"5 breeds\", function () { pm.expect(data.data).to.have.lengthOf(5); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/breeds?limit=5",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "breeds"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Facts list",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"3 facts\", function () { pm.expect(data.data).to.have.lengthOf(3); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/facts?limit=3",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "facts"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

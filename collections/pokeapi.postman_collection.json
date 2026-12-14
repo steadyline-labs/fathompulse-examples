@@ -1,0 +1,137 @@
+{
+  "info": {
+    "name": "PokeAPI",
+    "description": "Pokemon data. Lists pokemon, then reads one by name and checks nested fields.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List pokemon",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"5 results\", function () { pm.expect(data.results).to.have.lengthOf(5); });",
+              "pm.environment.set(\"pokemon\", data.results[0].name);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/pokemon?limit=5",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pokemon"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get pokemon (uses pokemon)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"name matches\", function () { pm.expect(data.name).to.equal(pm.environment.get(\"pokemon\")); });",
+              "pm.test(\"has abilities\", function () { pm.expect(data.abilities.length).to.be.above(0); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/pokemon/{{pokemon}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pokemon",
+            "{{pokemon}}"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "Type: fire",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"type name\", function () { pm.expect(data.name).to.equal(\"fire\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/type/fire",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "type",
+            "fire"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "Unknown pokemon is 404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 404\", function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/pokemon/not-a-real-pokemon",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pokemon",
+            "not-a-real-pokemon"
+          ],
+          "query": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "info": {
+    "name": "httpbin request inspection",
+    "description": "Echo endpoints: query params, headers, JSON body, status codes, delay, and auth (basic and bearer).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET with query",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"query echoed\", function () { pm.expect(data.args.source).to.equal(\"fathompulse\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/get?source=fathompulse",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "get"
+          ],
+          "query": [
+            {
+              "key": "source",
+              "value": "fathompulse"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Custom header echoed",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"header echoed\", function () { pm.expect(data.headers[\"X-Demo\"]).to.equal(\"1\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Demo",
+            "value": "1"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/headers",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "headers"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "POST JSON",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"json echoed\", function () { pm.expect(data.json.hello).to.equal(\"world\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/post",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "post"
+          ],
+          "query": []
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"hello\":\"world\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Basic auth",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"authenticated\", function () { pm.expect(data.authenticated).to.equal(true); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/basic-auth/demo/secret",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "basic-auth",
+            "demo",
+            "secret"
+          ],
+          "query": []
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "demo",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "secret",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Bearer auth",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"token seen\", function () { pm.expect(data.token).to.equal(\"demo-token\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/bearer",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "bearer"
+          ],
+          "query": []
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "demo-token",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Status 418",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 418\", function () { pm.response.to.have.status(418); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/status/418",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "status",
+            "418"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "Delay 1s",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"responds under 5s\", function () { pm.expect(pm.response.responseTime).to.be.below(5000); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/delay/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "delay",
+            "1"
+          ],
+          "query": []
+        }
+      }
+    }
+  ]
+}

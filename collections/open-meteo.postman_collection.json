@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "Open-Meteo weather",
+    "description": "Free weather forecast and geocoding, no key. Geocodes a city, then fetches its forecast with the returned coordinates.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Geocode Istanbul",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"has a result\", function () { pm.expect(data.results).to.have.lengthOf(1); });",
+              "pm.environment.set(\"lat\", String(data.results[0].latitude));",
+              "pm.environment.set(\"lon\", String(data.results[0].longitude));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{geoUrl}}/v1/search?name=Istanbul&count=1",
+          "host": [
+            "{{geoUrl}}"
+          ],
+          "path": [
+            "v1",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "Istanbul"
+            },
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Current weather",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"has temperature\", function () { pm.expect(data.current_weather).to.have.property(\"temperature\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/v1/forecast?latitude={{lat}}&longitude={{lon}}&current_weather=true",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "forecast"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "{{lat}}"
+            },
+            {
+              "key": "longitude",
+              "value": "{{lon}}"
+            },
+            {
+              "key": "current_weather",
+              "value": "true"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Hourly forecast",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"24 hourly values\", function () { pm.expect(data.hourly.temperature_2m).to.have.lengthOf(24); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/v1/forecast?latitude={{lat}}&longitude={{lon}}&hourly=temperature_2m&forecast_days=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "forecast"
+          ],
+          "query": [
+            {
+              "key": "latitude",
+              "value": "{{lat}}"
+            },
+            {
+              "key": "longitude",
+              "value": "{{lon}}"
+            },
+            {
+              "key": "hourly",
+              "value": "temperature_2m"
+            },
+            {
+              "key": "forecast_days",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

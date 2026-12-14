@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "Dog CEO",
+    "description": "Random dog images. Checks the status field and that the image URL looks right.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Random image",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"status is success\", function () { pm.expect(data.status).to.equal(\"success\"); });",
+              "pm.test(\"is a jpg url\", function () { pm.expect(data.message).to.match(/^https:\\/\\/.+\\.jpg$/i); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/breeds/image/random",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "breeds",
+            "image",
+            "random"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "List all breeds",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"has hound\", function () { pm.expect(data.message).to.have.property(\"hound\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/breeds/list/all",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "breeds",
+            "list",
+            "all"
+          ],
+          "query": []
+        }
+      }
+    },
+    {
+      "name": "Breed images: corgi",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () { pm.response.to.have.status(200); });",
+              "var data = pm.response.json();",
+              "pm.test(\"image url\", function () { pm.expect(data.message).to.include(\"corgi\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/breed/corgi/images/random",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "breed",
+            "corgi",
+            "images",
+            "random"
+          ],
+          "query": []
+        }
+      }
+    }
+  ]
+}
